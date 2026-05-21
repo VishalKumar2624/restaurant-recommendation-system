@@ -1,0 +1,25 @@
+import pandas as pd
+import streamlit as st
+
+# ---------------- PAGE CONFIG ----------------
+
+st.set_page_config(
+    page_title="Restaurant Recommendation System",
+    layout="wide"
+)
+
+# ---------------- LOAD DATA ----------------
+
+df = pd.read_csv("Dataset.csv", encoding='latin-1')
+
+# ---------------- TITLE ----------------
+
+st.title("🍽 Restaurant Recommendation System")
+
+st.write("Discover restaurants based on cuisines, ratings, and preferences.")
+
+# ---------------- SHOW DATA ----------------
+
+st.subheader("Dataset Preview")
+
+st.dataframe(df.head())
